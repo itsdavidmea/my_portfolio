@@ -22,9 +22,8 @@
   --name: #d9480f; /* huge hero name, large text (3.8:1) */
   --on-accent: #ffffff;
   --pad: clamp(20px, 4vw, 56px);
-  --hud: 26px;
   --bar: 56px;
-  --head: calc(var(--hud) + var(--bar));
+  --head: var(--bar);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
@@ -115,7 +114,7 @@ a {
   color: var(--accent);
 }
 
-/* ------------------------------------------------------------------ header / HUD */
+/* ------------------------------------------------------------------ header */
 .chrome {
   position: fixed;
   inset: 0 0 auto 0;
@@ -125,86 +124,12 @@ a {
   -webkit-backdrop-filter: blur(12px) saturate(1.2);
   border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
 }
-.hud {
-  height: var(--hud);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border-bottom: 1px dashed color-mix(in srgb, var(--line) 80%, transparent);
-  white-space: nowrap;
-  overflow: hidden;
-}
-.hud .grp {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-}
-.hud b {
-  color: var(--fg);
-  font-weight: 500;
-}
-.hud .k {
-  color: var(--accent);
-}
-.hud .pulse {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #22c55e;
-  margin-right: 6px;
-  vertical-align: 1px;
-}
-.motion .hud .pulse {
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-.hud .wide {
-  display: none;
-}
-@media (min-width: 900px) {
-  .hud .wide {
-    display: inline;
-  }
-}
 .bar {
   height: var(--bar);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-}
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-family: var(--f-display);
-  font-size: 24px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-.logo .crumb {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-  display: none;
-}
-@media (min-width: 640px) {
-  .logo .crumb {
-    display: inline;
-  }
 }
 .nav {
   display: none;
@@ -231,6 +156,7 @@ a {
   background: var(--panel);
 }
 .tools {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 4px;

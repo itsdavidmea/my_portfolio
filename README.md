@@ -8,7 +8,7 @@ Built with **Next.js (App Router) + TypeScript + Tailwind CSS v4**, exported as 
 ## Design
 
 - Hero: name in huge type behind a cut-out portrait (`public/images/hero-cutout-*.webp`), with the quote and résumé / email / GitHub / LinkedIn buttons.
-- Numbered sections (01 About … 06 Contact), a section index overlay, a ⌘K command menu (also `/`), a "what's new" ship log, and a mono status bar with live Ottawa time.
+- Numbered sections (01 About … 06 Contact), a section index overlay, a ⌘K command menu (also `/`), and a "what's new" ship log.
 - Scroll reveals, word-by-word statement, count-up stats and the case-study counter use IntersectionObserver and passive scroll reads only (no scroll-jacking). Everything is static with `prefers-reduced-motion`.
 - Case studies, the section list and the changelog live in `src/data/work.ts`.
 

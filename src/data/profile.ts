@@ -11,7 +11,6 @@ export type Link = { label: string; href: string };
 export type Experience = {
   company: string;
   role: string;
-  location: string;
   start: string;
   end: string;
   stack: string[];
@@ -54,7 +53,6 @@ export type Profile = {
   role: string;
   quote: string;
   tagline: string;
-  location: string;
   email: string;
   resume: string;
   portrait: string;
@@ -69,7 +67,6 @@ export type Profile = {
   education: {
     degree: string;
     school: string;
-    location: string;
     period: string;
     details: string[];
     extracurricular: string[];
@@ -84,7 +81,6 @@ export const profile: Profile = {
   quote: "Making the world a better place, inspiring the new generation.",
   tagline:
     "Software Engineering student at Carleton University, building AI agents and full-stack apps. Co-op at 8x8, previously Statistics Canada.",
-  location: "Ottawa, ON",
   email: "mea.david29@outlook.com",
   resume: "/David_Mea_Andjou_Resume.pdf",
   portrait: "/images/home_portrait.webp",
@@ -100,7 +96,6 @@ export const profile: Profile = {
     {
       company: "8x8 Inc.",
       role: "Software Engineer Co-op",
-      location: "Ottawa, ON",
       start: "Sept 2026",
       end: "Present",
       stack: ["Java", "Spring Boot", "Amazon Bedrock AgentCore", "MCP", "Python", "MySQL", "AWS EKS", "Kubernetes", "Helm", "GitHub Actions", "Claude Code"],
@@ -117,7 +112,6 @@ export const profile: Profile = {
     {
       company: "Statistics Canada",
       role: "Open-Source Statistical Programmer Co-op",
-      location: "Ottawa, ON",
       start: "Jan 2026",
       end: "Aug 2026",
       stack: ["R", "R Shiny", "SQL Server", "Parquet", "GitLab CI", "SAS"],
@@ -130,7 +124,6 @@ export const profile: Profile = {
     {
       company: "Dav&Iv Design",
       role: "Freelance Web Developer (Self-Employed)",
-      location: "Ottawa, ON",
       start: "Dec 2022",
       end: "Present",
       stack: ["React", "Shopify", "Figma", "Figma MCP", "Claude Code"],
@@ -284,7 +277,6 @@ export const profile: Profile = {
   education: {
     degree: "Bachelor of Software Engineering, Co-op Option",
     school: "Carleton University",
-    location: "Ottawa, ON",
     period: "Sept 2023 – April 2028",
     details: ["3rd year", "President's Scholarship 2023"],
     extracurricular: ["Technata & mcHacks13 Hackathon", "Instagram content creator, @itsdavidmea"],

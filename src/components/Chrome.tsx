@@ -8,22 +8,6 @@ import { IconBell, IconGitHub, IconInstagram, IconLinkedIn, IconMoon, IconSearch
 
 const CHANGELOG_VERSION = "2026-12-a";
 
-function ottawaTime() {
-  const d = new Date();
-  const t = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Toronto",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  }).format(d);
-  const z =
-    new Intl.DateTimeFormat("en-US", { timeZone: "America/Toronto", timeZoneName: "short" })
-      .formatToParts(d)
-      .find((p) => p.type === "timeZoneName")?.value ?? "ET";
-  return `${t} ${z}`;
-}
-
 /** Keep keyboard focus inside an open dialog. */
 function trapTab(e: React.KeyboardEvent, root: HTMLElement | null) {
   if (e.key !== "Tab" || !root) return;
@@ -45,7 +29,6 @@ function trapTab(e: React.KeyboardEvent, root: HTMLElement | null) {
 type Cmd = { id: string; label: string; group: string; run: () => void; keys?: string };
 
 export default function Chrome() {
-  const [time, setTime] = useState("--:--:--");
   const [menu, setMenu] = useState(false);
   const [cmd, setCmd] = useState(false);
   const [news, setNews] = useState(false);
@@ -64,13 +47,6 @@ export default function Chrome() {
   const inputRef = useRef<HTMLInputElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
 
-  // live Ottawa clock (UT:: = "you're talking to someone in Ottawa time")
-  useEffect(() => {
-    setTime(ottawaTime());
-    const id = setInterval(() => setTime(ottawaTime()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
   // unread "what's new" dot
   useEffect(() => {
     try {
@@ -78,7 +54,7 @@ export default function Chrome() {
     } catch {}
   }, []);
 
-  // current section for the crumb + nav highlight
+  // current section for the nav highlight
   useEffect(() => {
     const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
@@ -274,43 +250,13 @@ export default function Chrome() {
     cmdRef.current?.querySelector(`[data-i="${sel}"]`)?.scrollIntoView({ block: "nearest" });
   }, [sel]);
 
-  const crumb = sections.find((s) => s.id === active);
-
   return (
     <>
       <a className="skip" href="#content">
         Skip to content
       </a>
       <header className="chrome">
-        <div className="hud pad" aria-hidden="true">
-          <span className="grp">
-            <span>
-              <span className="k">UT::</span> <b suppressHydrationWarning>{time}</b>
-            </span>
-            <span className="wide">
-              <span className="k">LOC::</span> Ottawa, ON
-            </span>
-            <span className="wide">
-              <span className="k">NOW::</span> Building Bakan AI
-            </span>
-          </span>
-          <span className="grp">
-            <span className="wide">
-              <span className="k">LANG::</span> EN / FR
-            </span>
-            <span>
-              <span className="pulse" />
-              <span className="k">OPEN TO::</span> <b>Summer 2027</b>
-            </span>
-          </span>
-        </div>
         <div className="bar pad">
-          <a className="logo" href="#top" aria-label={`${profile.name}, back to top`}>
-            <span aria-hidden="true">DMA</span>
-            <span className="crumb" aria-hidden="true">
-              :: {crumb ? `${crumb.n} ${crumb.label}` : "Portfolio"}
-            </span>
-          </a>
           <nav className="nav" aria-label="Primary">
             {sections
               .filter((s) => ["about", "work", "experience", "contact"].includes(s.id))

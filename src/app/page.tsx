@@ -76,7 +76,7 @@ function Hero() {
         sizes="(max-width: 767px) 100vw, 640px"
         width={profile.hero.width}
         height={profile.hero.height}
-        alt="David Méa Andjou smiling, in a beige hoodie, black and white portrait"
+        alt="David Méa Andjou smiling with arms crossed, in a light zip-up jacket, black and white portrait"
         fetchPriority="high"
         decoding="async"
       />
@@ -84,7 +84,7 @@ function Hero() {
       <div className="hero-top">
         <p className="role">
           <i aria-hidden="true" />
-          <b>{profile.role}</b> <span className="sep">::</span> Ottawa
+          <b>{profile.role}</b>
         </p>
         <p className="quote">{profile.quote}</p>
       </div>
@@ -364,7 +364,7 @@ function Experience() {
           <div>
             <h3>{eightx8.role}</h3>
             <p className="co">
-              {eightx8.company} :: {eightx8.location}
+              {eightx8.company}
             </p>
             <a className="jump" href="#case-8x8">
               AI agents, the work before the build. Read the case study ↑
@@ -378,7 +378,7 @@ function Experience() {
           <div>
             <h3>{statcan.role}</h3>
             <p className="co">
-              {statcan.company} :: {statcan.location}
+              {statcan.company}
             </p>
             <ul>
               {statcan.highlights.map((h) => (
@@ -394,7 +394,7 @@ function Experience() {
           <div>
             <h3>{daviv.role}</h3>
             <p className="co">
-              {daviv.company} :: {daviv.location}
+              {daviv.company}
             </p>
             <a className="jump" href="#case-daviv">
               $14K+ in client work. Read the case study ↑
@@ -408,7 +408,7 @@ function Experience() {
           <h3>Education</h3>
           <p className="big">{ed.degree}</p>
           <p>
-            {ed.school} :: {ed.location} :: {ed.period}
+            {ed.school} :: {ed.period}
           </p>
           <p>{ed.details.join(" · ")}</p>
           <p>Extracurricular: {ed.extracurricular.join(" · ")}</p>
@@ -511,8 +511,7 @@ function Contact() {
       <div className="contact-row">
         <div>
           <p className="lede rv">
-            Open to Summer 2027 internships and co-ops in software and AI engineering. Based in Ottawa, open to
-            relocating.
+            Open to internships and co-ops in software and AI engineering.
           </p>
           <a className="mail rv" href={`mailto:${profile.email}`}>
             {profile.email}
