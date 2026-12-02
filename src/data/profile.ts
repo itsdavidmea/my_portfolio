@@ -3,8 +3,28 @@
  *
  * Sources: résumé (resumes/base.tex) and the previous portfolio
  * (itsdavidmea/my_portfolio, index.html). Nothing here is invented.
- * Image paths are relative to /public and are prefixed with the basePath at render time.
+ * Images live in src/assets/images and are imported, so Next.js fingerprints them
+ * and applies the basePath. PDFs stay in /public and go through asset().
  */
+
+import type { StaticImageData } from "next/image";
+import blackLogo from "@/assets/images/black_logo.png";
+import gitGithubCert from "@/assets/images/certificates/git-github.webp";
+import javascriptCert from "@/assets/images/certificates/javascript.webp";
+import responsiveWebsiteCert from "@/assets/images/certificates/responsive-website.webp";
+import achille from "@/assets/images/clients/achille.webp";
+import davivAgency from "@/assets/images/clients/daviv-agency.webp";
+import davivMaths from "@/assets/images/clients/daviv-maths.webp";
+import mbreon from "@/assets/images/clients/mbreon.webp";
+import mikeEats from "@/assets/images/clients/mike-eats.webp";
+import pureAndLofty from "@/assets/images/clients/pure-and-lofty.webp";
+import tantisBistro from "@/assets/images/clients/tantis-bistro.webp";
+import urbanCutz from "@/assets/images/clients/urban-cutz.webp";
+import wohsika from "@/assets/images/clients/wohsika.webp";
+import heroCutout1100 from "@/assets/images/hero-cutout-1100.webp";
+import heroCutout720 from "@/assets/images/hero-cutout-720.webp";
+import homePortrait from "@/assets/images/home_portrait.webp";
+import whiteLogo from "@/assets/images/white_logo.png";
 
 export type Link = { label: string; href: string };
 
@@ -32,7 +52,7 @@ export type ClientWork = {
   completed: string;
   description: string;
   tools: string[];
-  image: string;
+  image: StaticImageData | null;
   href: string;
   linkLabel?: string;
 };
@@ -43,7 +63,7 @@ export type Certification = {
   name: string;
   issuer: string;
   year?: string;
-  image: string;
+  image: StaticImageData;
   file: string;
 };
 
@@ -55,9 +75,9 @@ export type Profile = {
   tagline: string;
   email: string;
   resume: string;
-  portrait: string;
-  hero: { small: string; large: string; width: number; height: number };
-  logo: { light: string; dark: string };
+  portrait: StaticImageData;
+  hero: { small: StaticImageData; large: StaticImageData; width: number; height: number };
+  logo: { light: StaticImageData; dark: StaticImageData };
   social: { github: string; linkedin: string; instagram: string };
   experience: Experience[];
   projects: Project[];
@@ -83,9 +103,9 @@ export const profile: Profile = {
     "Software Engineering student at Carleton University, building AI agents and full-stack apps. Co-op at 8x8, previously Statistics Canada.",
   email: "mea.david29@outlook.com",
   resume: "/David_Mea_Andjou_Resume.pdf",
-  portrait: "/images/home_portrait.webp",
-  hero: { small: "/images/hero-cutout-720.webp", large: "/images/hero-cutout-1100.webp", width: 1100, height: 1357 },
-  logo: { light: "/images/black_logo.png", dark: "/images/white_logo.png" },
+  portrait: homePortrait,
+  hero: { small: heroCutout720, large: heroCutout1100, width: 1100, height: 1357 },
+  logo: { light: blackLogo, dark: whiteLogo },
   social: {
     github: "https://github.com/itsdavidmea",
     linkedin: "https://linkedin.com/in/davidmea",
@@ -168,7 +188,7 @@ export const profile: Profile = {
       description:
         "Shopify store for a handbag brand handcrafted in Dakar. Built with Claude Code and the Figma MCP server, with custom Liquid sections so the client can edit everything from the Shopify admin.",
       tools: ["Shopify", "Liquid", "Figma MCP", "Claude Code"],
-      image: "/images/clients/mbreon.webp",
+      image: mbreon,
       href: "https://mbreon.com",
     },
     {
@@ -177,7 +197,7 @@ export const profile: Profile = {
       completed: "",
       description: "",
       tools: [],
-      image: "",
+      image: null,
       href: "",
     },
     {
@@ -187,7 +207,7 @@ export const profile: Profile = {
       description:
         "Personal site for cultural producer and writer Achille Tenkiang, blending biography, storytelling and thought leadership, and his role as founder of the Baldwin Institute.",
       tools: ["Lovable"],
-      image: "/images/clients/achille.webp",
+      image: achille,
       href: "https://www.tenkiang.com/",
     },
     {
@@ -197,7 +217,7 @@ export const profile: Profile = {
       description:
         "Website for a boutique catering service in the NYC/NJ metro area: bespoke menus, event catering, recipes, blog content and behind-the-scenes stories.",
       tools: ["Wix", "HTML", "CSS", "Velo"],
-      image: "/images/clients/mike-eats.webp",
+      image: mikeEats,
       href: "https://www.mikeeats.com/",
     },
     {
@@ -207,7 +227,7 @@ export const profile: Profile = {
       description:
         "A collaborative math learning site with problem-solving resources, a Q&A feature, blog posts and community forums for students.",
       tools: ["Wix"],
-      image: "/images/clients/daviv-maths.webp",
+      image: davivMaths,
       href: "https://davidmea7.wixsite.com/dav-ivmaths",
     },
     {
@@ -217,7 +237,7 @@ export const profile: Profile = {
       description:
         "Site for a contemporary barbershop concept, with service listings, appointment information, a gallery and stylized branding.",
       tools: ["Wix"],
-      image: "/images/clients/urban-cutz.webp",
+      image: urbanCutz,
       href: "https://davivediting.wixsite.com/urbancutz",
     },
     {
@@ -227,7 +247,7 @@ export const profile: Profile = {
       description:
         "The agency's own site, presenting web design, content creation and social media services with clear service breakdowns.",
       tools: ["Wix Studio"],
-      image: "/images/clients/daviv-agency.webp",
+      image: davivAgency,
       href: "https://davivediting.wixstudio.com/portfolio",
     },
     {
@@ -237,7 +257,7 @@ export const profile: Profile = {
       description:
         "An upscale lifestyle and design showcase with modern layouts, rich visuals, curated collections and service offerings.",
       tools: ["Wix Studio"],
-      image: "/images/clients/pure-and-lofty.webp",
+      image: pureAndLofty,
       href: "https://davivdesign.wixstudio.com/pureandlofty",
     },
     {
@@ -247,7 +267,7 @@ export const profile: Profile = {
       description:
         "A restaurant site with bold branding, menu browsing, online ordering and reservation calls-to-action, and an \u201cOur Story\u201d section.",
       tools: ["Wix"],
-      image: "/images/clients/tantis-bistro.webp",
+      image: tantisBistro,
       href: "https://davivdesign.wixsite.com/tanties-bistro",
     },
     {
@@ -257,7 +277,7 @@ export const profile: Profile = {
       description:
         "Design for a full-stack personal finance app: multiple accounts, income and expense tracking, monthly goals, recurring transactions and analytics.",
       tools: ["Figma", "React", "Node.js + Express (TypeScript)", "PostgreSQL", "Python"],
-      image: "/images/clients/wohsika.webp",
+      image: wohsika,
       href: "https://www.figma.com/design/gzCLeoyGl6mISOpCNQBkU3/Wohsika?node-id=0-1&t=ggLIMdz4IFY63E27-1",
       linkLabel: "View in Figma",
     },
@@ -287,21 +307,21 @@ export const profile: Profile = {
       name: "Git & GitHub Foundations",
       issuer: "Udemy",
       year: "2024",
-      image: "/images/certificates/git-github.webp",
+      image: gitGithubCert,
       file: "/files/git-github-certificate.pdf",
     },
     {
       name: "Responsive Website: HTML5, CSS3, JavaScript",
       issuer: "Udemy",
       year: "2024",
-      image: "/images/certificates/responsive-website.webp",
+      image: responsiveWebsiteCert,
       file: "/files/responsive-website-certificate.pdf",
     },
     {
       name: "The Complete JavaScript Course",
       issuer: "Udemy",
       year: "2025",
-      image: "/images/certificates/javascript.webp",
+      image: javascriptCert,
       file: "/files/javascript-certificate.pdf",
     },
   ],

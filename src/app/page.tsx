@@ -71,8 +71,8 @@ function Hero() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         className="hero-photo"
-        src={asset(profile.hero.large)}
-        srcSet={`${asset(profile.hero.small)} 720w, ${asset(profile.hero.large)} 1100w`}
+        src={profile.hero.large.src}
+        srcSet={`${profile.hero.small.src} 720w, ${profile.hero.large.src} 1100w`}
         sizes="(max-width: 767px) 100vw, 640px"
         width={profile.hero.width}
         height={profile.hero.height}
@@ -181,7 +181,7 @@ function ClientGrid() {
               <span className="th">
                 {c.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={asset(c.image)} alt="" loading="lazy" decoding="async" width={640} height={400} />
+                  <img src={c.image.src} alt="" loading="lazy" decoding="async" width={640} height={400} />
                 ) : (
                   <span className="ph" aria-hidden="true">
                     {c.title.split(" ")[0]}
