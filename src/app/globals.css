@@ -1176,7 +1176,8 @@ a.client:hover {
   font-size: 13px;
   color: var(--accent);
 }
-.xp .jump {
+.xp .jump,
+.case .jump {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1404,6 +1405,16 @@ a.client:hover {
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--muted);
+}
+.foot .certs {
+  flex-basis: 100%;
+  order: -1;
+}
+.foot .certs a {
+  min-height: 32px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .foot a {
   display: inline-flex;

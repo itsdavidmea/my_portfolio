@@ -113,15 +113,6 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const sections = [
-  { id: "about", n: "01", label: "About" },
-  { id: "work", n: "02", label: "Selected work" },
-  { id: "experience", n: "03", label: "Experience" },
-  { id: "skills", n: "04", label: "Skills" },
-  { id: "beyond", n: "05", label: "Beyond code" },
-  { id: "contact", n: "06", label: "Contact" },
-];
-
 /** "What's new" log. Only things that happened. */
 export const changelog = [
   { date: "Dec 2026", tag: "SHIP", text: "Rebuilt this portfolio in Next.js, with case studies." },

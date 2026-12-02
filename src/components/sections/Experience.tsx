@@ -1,15 +1,13 @@
 import { profile } from "@/data/profile";
-import { asset, ext } from "@/lib";
 import Kick from "@/components/ui/Kick";
 import Disp from "@/components/ui/Disp";
 
 export default function Experience() {
   const [eightx8, statcan, daviv] = profile.experience;
-  const uno = profile.projects.find((p) => p.name.startsWith("Uno"));
   const ed = profile.education;
   return (
     <section id="experience" className="section pad" aria-labelledby="xp-h">
-      <Kick n="03">Experience</Kick>
+      <Kick id="experience" />
       <Disp id="xp-h" lines={[<>Where I&apos;ve</>, <><em>worked</em></>]} />
       <ol className="xp">
         <li className="rv">
@@ -68,31 +66,6 @@ export default function Experience() {
           <p>{ed.details.join(" · ")}</p>
           <p>Extracurricular: {ed.extracurricular.join(" · ")}</p>
           <p>Languages: {profile.languages.join(", ")}</p>
-        </div>
-        {uno && (
-          <div className="card rv" style={{ ["--d" as string]: "0.08s" }}>
-            <h3>Other projects</h3>
-            <p className="big">{uno.name}</p>
-            <p>
-              {uno.period} :: {uno.stack.join(" · ")}
-            </p>
-            <p>{uno.summary}</p>
-            {uno.highlights.map((h) => (
-              <p key={h}>{h}</p>
-            ))}
-          </div>
-        )}
-        <div className="card rv" style={{ ["--d" as string]: "0.16s" }}>
-          <h3>Certificates</h3>
-          <ul>
-            {profile.certifications.map((c) => (
-              <li key={c.name}>
-                <a className="lnk" href={asset(c.file)} {...ext}>
-                  {c.name} ({c.issuer}, {c.year}) <span className="sr-only">PDF, opens in a new tab</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

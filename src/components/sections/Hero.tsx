@@ -1,3 +1,4 @@
+import { sections } from "@/data/sections";
 import { profile } from "@/data/profile";
 import { IconMail } from "@/components/ui/icons";
 import SocialButtons from "@/components/ui/SocialButtons";
@@ -51,13 +52,13 @@ export default function Hero() {
         </div>
         <div className="cta-row">
           <SocialButtons size="sm" />
-          <a className="scroll-cue" href="#about">
+          <a className="scroll-cue" href={`#${sections[0].id}`}>
             <i aria-hidden="true" />
             Scroll
           </a>
         </div>
       </div>
-      <a className="scroll-cue desk" href="#about" aria-label="Scroll to About">
+      <a className="scroll-cue desk" href={`#${sections[0].id}`} aria-label={`Scroll to ${sections[0].label}`}>
         <i aria-hidden="true" />
         Scroll
       </a>

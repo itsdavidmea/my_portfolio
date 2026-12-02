@@ -7,7 +7,7 @@ import { ext } from "@/lib";
 export default function Beyond() {
   return (
     <section id="beyond" className="section pad" aria-labelledby="beyond-h">
-      <Kick n="05">Beyond code</Kick>
+      <Kick id="beyond" />
       <Disp id="beyond-h" lines={[<>Beyond</>, <><em>code</em></>]} />
       <div className="beyond">
         <div>

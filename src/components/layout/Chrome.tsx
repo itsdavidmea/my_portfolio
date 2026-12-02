@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/data/profile";
-import { changelog, sections } from "@/data/work";
+import { changelog } from "@/data/work";
+import { sections } from "@/data/sections";
 import { asset } from "@/lib";
 import { IconBell, IconGitHub, IconInstagram, IconLinkedIn, IconMoon, IconSearch, IconSun } from "@/components/ui/icons";
 
@@ -259,7 +260,7 @@ export default function Chrome() {
         <div className="bar pad">
           <nav className="nav" aria-label="Primary">
             {sections
-              .filter((s) => ["about", "work", "experience", "contact"].includes(s.id))
+              .filter((s) => s.nav)
               .map((s) => (
                 <a key={s.id} href={`#${s.id}`} aria-current={active === s.id ? "true" : undefined}>
                   <span className="roll" data-t={s.label}>

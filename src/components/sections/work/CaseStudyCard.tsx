@@ -1,6 +1,5 @@
 import { type CaseStudy } from "@/data/work";
 import { IconArrow, IconPlay } from "@/components/ui/icons";
-import ClientGrid from "@/components/sections/work/ClientGrid";
 import FlowStep from "@/components/sections/work/FlowStep";
 import { ext } from "@/lib";
 
@@ -78,7 +77,11 @@ export default function CaseStudyCard({ c, i, total }: { c: CaseStudy; i: number
         </div>
       </div>
 
-      {c.id === "daviv" && <ClientGrid />}
+      {c.id === "daviv" && (
+        <a className="jump rv" href="#clients">
+          See all the client sites ↓
+        </a>
+      )}
 
       <div className="case-foot rv">
         <ul className="chips" aria-label={`${c.name} stack`}>

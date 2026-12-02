@@ -9,7 +9,7 @@ export default function About() {
   const words = STATEMENT.split(" ");
   return (
     <section id="about" className="section pad" aria-labelledby="about-h">
-      <Kick n="01">About</Kick>
+      <Kick id="about" />
       <Disp id="about-h" lines={[<>Hi, I&apos;m <em>David.</em></>]} />
       <p className="say" id="say">
         {words.map((w, i) => (

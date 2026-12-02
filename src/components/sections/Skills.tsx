@@ -5,7 +5,7 @@ import Disp from "@/components/ui/Disp";
 export default function Skills() {
   return (
     <section id="skills" className="section pad" aria-labelledby="skills-h">
-      <Kick n="04">Skills</Kick>
+      <Kick id="skills" />
       <Disp id="skills-h" lines={[<>What I <em>use</em></>]} />
       <div className="skills">
         {profile.skills.map((g) => (
