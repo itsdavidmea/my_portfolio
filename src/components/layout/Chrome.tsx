@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/data/profile";
 import { changelog, sections } from "@/data/work";
 import { asset } from "@/lib";
-import { IconBell, IconGitHub, IconInstagram, IconLinkedIn, IconMoon, IconSearch, IconSun } from "./icons";
+import { IconBell, IconGitHub, IconInstagram, IconLinkedIn, IconMoon, IconSearch, IconSun } from "@/components/ui/icons";
 
 const CHANGELOG_VERSION = "2026-12-a";
 

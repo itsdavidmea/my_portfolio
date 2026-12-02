@@ -8,8 +8,12 @@ React (Next.js 16) + Tailwind CSS 4, exported as a static site and deployed to G
 
 ```
 src/
-  app/            layout.tsx, page.tsx, globals.css (Next.js App Router)
-  components/     Chrome (nav, theme, command menu), Motion, icons
+  app/            layout.tsx, page.tsx (just lists the sections), globals.css
+  components/
+    layout/       Chrome (nav, theme, command menu), Motion (scroll animations)
+    sections/     one file per page section: Hero, About, Work, Experience, Skills, Beyond, Contact
+      work/       pieces of the Work section: CaseStudyCard, ClientGrid, FlowStep
+    ui/           small shared pieces: Kick, Disp, SocialButtons, ResumeButton, icons
   data/           profile.ts and work.ts — all site content lives here
   assets/images/  every image, imported in code (hero, clients, certificates, logos)
   lib.ts          asset() helper for files in public/
