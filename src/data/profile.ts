@@ -52,11 +52,13 @@ export type Profile = {
   name: string;
   shortName: string;
   role: string;
+  quote: string;
   tagline: string;
   location: string;
   email: string;
   resume: string;
   portrait: string;
+  hero: { small: string; large: string; width: number; height: number };
   logo: { light: string; dark: string };
   social: { github: string; linkedin: string; instagram: string };
   experience: Experience[];
@@ -78,13 +80,15 @@ export type Profile = {
 export const profile: Profile = {
   name: "David Méa Andjou",
   shortName: "David",
-  role: "Software Engineering student building AI agents and full-stack apps",
+  role: "Full-Stack AI Engineer",
+  quote: "Making the world a better place, inspiring the new generation.",
   tagline:
-    "Software Engineering Co-op at 8x8, where I extend a multi-agent AI incident response platform on Amazon Bedrock. Previously at Statistics Canada. I build across Java, Python, TypeScript and SQL, from AI agents and backend services to the interfaces people use.",
+    "Software Engineering student at Carleton University, building AI agents and full-stack apps. Co-op at 8x8, previously Statistics Canada.",
   location: "Ottawa, ON",
-  email: "itsdavidmea@gmail.com",
+  email: "mea.david29@outlook.com",
   resume: "/David_Mea_Andjou_Resume.pdf",
   portrait: "/images/home_portrait.webp",
+  hero: { small: "/images/hero-cutout-720.webp", large: "/images/hero-cutout-1100.webp", width: 1100, height: 1357 },
   logo: { light: "/images/black_logo.png", dark: "/images/white_logo.png" },
   social: {
     github: "https://github.com/itsdavidmea",
@@ -95,7 +99,7 @@ export const profile: Profile = {
   experience: [
     {
       company: "8x8 Inc.",
-      role: "Software Engineering Co-op",
+      role: "Software Engineer Co-op",
       location: "Ottawa, ON",
       start: "Sept 2026",
       end: "Present",
@@ -164,6 +168,25 @@ export const profile: Profile = {
   ],
 
   clientWork: [
+    {
+      title: "M.BREON",
+      client: "M.BREON",
+      completed: "In progress",
+      description:
+        "Shopify store for a handbag brand handcrafted in Dakar. Built with Claude Code and the Figma MCP server, with custom Liquid sections so the client can edit everything from the Shopify admin.",
+      tools: ["Shopify", "Liquid", "Figma MCP", "Claude Code"],
+      image: "/images/clients/mbreon.webp",
+      href: "https://mbreon.com",
+    },
+    {
+      title: "Mosaic Magazine",
+      client: "Mosaic Magazine",
+      completed: "",
+      description: "",
+      tools: [],
+      image: "",
+      href: "",
+    },
     {
       title: "Achille Tenkiang",
       client: "Achille Tenkiang",
@@ -263,7 +286,7 @@ export const profile: Profile = {
     school: "Carleton University",
     location: "Ottawa, ON",
     period: "Sept 2023 – April 2028",
-    details: ["3rd year", "GPA 9.18/12 (B+)", "President's Scholarship 2023"],
+    details: ["3rd year", "President's Scholarship 2023"],
     extracurricular: ["Technata & mcHacks13 Hackathon", "Instagram content creator, @itsdavidmea"],
   },
 

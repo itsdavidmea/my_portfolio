@@ -1,350 +1,558 @@
-/* eslint-disable @next/next/no-img-element -- static export; images are pre-optimised WebP */
 import { profile } from "@/data/profile";
+import { caseStudies, type CaseStudy } from "@/data/work";
 import { asset } from "@/lib";
-import ThemeToggle from "@/components/ThemeToggle";
-import { ArrowUpRight, Section, Tag } from "@/components/ui";
+import Chrome from "@/components/Chrome";
+import Motion from "@/components/Motion";
+import { IconArrow, IconDown, IconGitHub, IconInstagram, IconLinkedIn, IconMail, IconPlay } from "@/components/icons";
 
-const nav = [
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#client-work", label: "Client work" },
-  { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
-];
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-const btnPrimary =
-  "inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2.5 sm:px-5 text-sm font-medium text-white transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200";
-const btnSecondary =
-  "inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2.5 sm:px-5 text-sm font-medium text-zinc-800 transition hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-500";
-const textLink =
-  "inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline dark:text-accent-soft";
+/** Section label, e.g. "■ 02 :: Selected work" */
+function Kick({ n, children }: { n: string; children: React.ReactNode }) {
+  return (
+    <p className="kick rv" aria-hidden="true">
+      <i />
+      <b>{n}</b> <span className="sep">::</span> {children}
+    </p>
+  );
+}
 
-function Logo() {
+/** Big editorial heading; each line slides up when it enters the viewport. */
+function Disp({ id, lines, as: Tag = "h2" }: { id?: string; lines: React.ReactNode[]; as?: "h2" | "p" }) {
+  return (
+    <Tag id={id} className="disp">
+      {lines.map((l, i) => (
+        <span className="ln" key={i}>
+          <span>{l}</span>
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+function SocialButtons({ size = "" }: { size?: string }) {
   return (
     <>
-      <img src={asset(profile.logo.light)} alt="David Méa logo" width={36} height={36} className="h-9 w-9 dark:hidden" />
-      <img src={asset(profile.logo.dark)} alt="David Méa logo" width={36} height={36} className="hidden h-9 w-9 dark:block" />
+      <a className={`btn ${size}`} href={profile.social.github} {...ext}>
+        <IconGitHub /> GitHub <span className="sr-only">(opens in a new tab)</span>
+      </a>
+      <a className={`btn ${size}`} href={profile.social.linkedin} {...ext}>
+        <IconLinkedIn /> LinkedIn <span className="sr-only">(opens in a new tab)</span>
+      </a>
     </>
   );
 }
 
-function Header() {
+const ResumeButton = ({ className = "btn primary" }: { className?: string }) => (
+  <a className={className} href={asset(profile.resume)} download="David_Mea_Andjou_Resume.pdf">
+    <IconDown /> Download résumé
+  </a>
+);
+
+/* ------------------------------------------------------------------ hero */
+function Hero() {
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/80">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="flex items-center gap-3" aria-label="Back to top">
-          <Logo />
-          <span className="hidden text-sm font-semibold tracking-tight sm:inline">{profile.name}</span>
-        </a>
-        <nav className="flex items-center gap-1">
-          <ul className="hidden items-center gap-1 md:flex">
-            {nav.map((n) => (
-              <li key={n.href}>
-                <a href={n.href} className="rounded-full px-3 py-1.5 text-sm text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
-                  {n.label}
+    <section id="hero" className="hero" aria-labelledby="hero-name">
+      <h1 id="hero-name" className="hero-name">
+        <span className="sr-only">{profile.name}, {profile.role}</span>
+        <span aria-hidden="true">
+          <span className="ln n1">David</span>
+          <span className="ln n2">Méa Andjou</span>
+        </span>
+      </h1>
+
+      <span className="hero-tag l" aria-hidden="true">
+        [ SWE <span className="sep">@</span> Carleton ]
+      </span>
+      <span className="hero-tag r" aria-hidden="true">
+        [ Co-op <span className="sep">@</span> 8x8 ]
+      </span>
+
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className="hero-photo"
+        src={asset(profile.hero.large)}
+        srcSet={`${asset(profile.hero.small)} 720w, ${asset(profile.hero.large)} 1100w`}
+        sizes="(max-width: 767px) 100vw, 640px"
+        width={profile.hero.width}
+        height={profile.hero.height}
+        alt="David Méa Andjou smiling, in a beige hoodie, black and white portrait"
+        fetchPriority="high"
+        decoding="async"
+      />
+
+      <div className="hero-top">
+        <p className="role">
+          <i aria-hidden="true" />
+          <b>{profile.role}</b> <span className="sep">::</span> Ottawa
+        </p>
+        <p className="quote">{profile.quote}</p>
+      </div>
+
+      <div className="hero-meta">
+        <div className="cta-row">
+          <ResumeButton />
+          <a className="btn" href={`mailto:${profile.email}`}>
+            <IconMail /> Email
+          </a>
+        </div>
+        <div className="cta-row">
+          <SocialButtons size="sm" />
+          <a className="scroll-cue" href="#about">
+            <i aria-hidden="true" />
+            Scroll
+          </a>
+        </div>
+      </div>
+      <a className="scroll-cue desk" href="#about" aria-label="Scroll to About">
+        <i aria-hidden="true" />
+        Scroll
+      </a>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ 01 about */
+const STATEMENT =
+  "I'm a Software Engineering student at Carleton, building AI agents and full-stack apps. I treat every product I work on like my own business.";
+const ACCENT = new Set(["own", "business."]);
+
+function About() {
+  const words = STATEMENT.split(" ");
+  return (
+    <section id="about" className="section pad" aria-labelledby="about-h">
+      <Kick n="01">About</Kick>
+      <Disp id="about-h" lines={[<>Hi, I&apos;m <em>David.</em></>]} />
+      <p className="say" id="say">
+        {words.map((w, i) => (
+          <span key={i}>
+            <span className={`w${ACCENT.has(w) ? " a" : ""}`}>{w}</span>{" "}
+          </span>
+        ))}
+      </p>
+      <div className="about-grid">
+        <p className="rv">
+          <strong>Right now</strong> I&apos;m a Software Engineer Co-op at 8x8, working on AI agents. Before that I spent
+          8 months at Statistics Canada moving survey pipelines from SAS to R.
+        </p>
+        <p className="rv" style={{ ["--d" as string]: "0.1s" }}>
+          <strong>On the side</strong> I run Dav&amp;Iv Design, a web agency, with Ivan Nkelefack, and I&apos;m building
+          Bakan AI. I work in English and French.
+        </p>
+      </div>
+      <dl className="stats">
+        {[
+          { v: 40, s: "%", l: "fewer tokens per AI incident investigation at 8x8" },
+          { v: 20, s: "+", l: "survey data pipelines moved from SAS to R" },
+          { v: 14, p: "$", s: "K+", l: "revenue from client work at Dav&Iv" },
+          { v: 5, s: "+", l: "clients, mostly from referrals" },
+        ].map((st, i) => (
+          <div className="stat rv" key={i} style={{ ["--d" as string]: `${i * 0.08}s` }}>
+            <dt className="sr-only">{st.l}</dt>
+            <dd style={{ margin: 0 }}>
+              <span className="v" aria-label={`${st.p ?? ""}${st.v}${st.s}`}>
+                <span aria-hidden="true">
+                  {st.p}
+                  <span data-count={st.v}>{st.v}</span>
+                  <sup>{st.s}</sup>
+                </span>
+              </span>
+              <span className="l" aria-hidden="true">
+                {st.l}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ 02 work */
+function ClientGrid() {
+  return (
+    <div className="clients">
+      <h4>Client work</h4>
+      <ul className="cgrid">
+        {profile.clientWork.map((c) => {
+          const sub = [c.completed, c.tools.slice(0, 2).join(" · ")].filter(Boolean).join(" :: ");
+          const inner = (
+            <>
+              <span className="th">
+                {c.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={asset(c.image)} alt="" loading="lazy" decoding="async" width={640} height={400} />
+                ) : (
+                  <span className="ph" aria-hidden="true">
+                    {c.title.split(" ")[0]}
+                  </span>
+                )}
+              </span>
+              <span className="tx">
+                <span className="t">{c.title}</span>
+                <span className="s">{sub || "Website"}</span>
+              </span>
+            </>
+          );
+          return (
+            <li key={c.title} className="rv">
+              {c.href ? (
+                <a className="client" href={c.href} {...ext} title={c.description || undefined}>
+                  {inner}
+                  <span className="sr-only">
+                    {c.description ? `: ${c.description}` : ""} ({c.linkLabel ?? "visit site"}, opens in a new tab)
+                  </span>
+                </a>
+              ) : (
+                <div className="client">{inner}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function Case({ c, i, total }: { c: CaseStudy; i: number; total: number }) {
+  const n = String(i + 1).padStart(2, "0");
+  return (
+    <article className="case" id={`case-${c.id}`} data-name={c.name} aria-labelledby={`case-${c.id}-h`}>
+      <div className="case-top rv">
+        <span className="case-idx" aria-hidden="true">
+          {n}
+        </span>
+        <div className="case-meta">
+          {c.status && <span className={`pill${c.status === "In progress" || c.status === "Current" ? " live" : ""}`}>{c.status}</span>}
+          <span>{c.kicker}</span>
+          <span className="mono" style={{ fontSize: 12 }}>
+            {c.period}
+          </span>
+          <span className="mono" style={{ fontSize: 12 }} aria-hidden="true">
+            {n} / {String(total).padStart(2, "0")}
+          </span>
+        </div>
+      </div>
+      <h3 id={`case-${c.id}-h`} className="rv">
+        {c.name}
+      </h3>
+      <p className="hl rv">{c.headline}</p>
+
+      {c.id === "bakan-ai" && (
+        <ol className="flow rv" aria-label="How Bakan AI works: video, transcript, cleaned text, Claude, LinkedIn post">
+          {["▶ Video", "Transcript", "Filler words out", "Claude", "LinkedIn post"].map((s, k, a) => (
+            <FlowStep key={s} s={s} last={k === a.length - 1} />
+          ))}
+        </ol>
+      )}
+      {c.id === "8x8" && (
+        <ol className="flow rv" aria-label="Before building an agent: benchmark models, organize the context, measure on real cases, then build">
+          {["Benchmark models", "Organize context", "Measure time + cost", "Build the agent"].map((s, k, a) => (
+            <FlowStep key={s} s={s} last={k === a.length - 1} />
+          ))}
+        </ol>
+      )}
+
+      <div className="case-grid">
+        <div className="blk rv">
+          <h4>Problem</h4>
+          <p>{c.problem}</p>
+        </div>
+        <div className="blk result rv">
+          <h4>Result</h4>
+          <ul>
+            {c.result.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="blk rv">
+          <h4>What I did</h4>
+          <ul>
+            {c.did.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="blk rv">
+          <h4>Decisions &amp; trade-offs</h4>
+          <ul>
+            {c.decisions.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="blk learned wide rv">
+          <h4>What I learned</h4>
+          <p>{c.learned}</p>
+        </div>
+      </div>
+
+      {c.id === "daviv" && <ClientGrid />}
+
+      <div className="case-foot rv">
+        <ul className="chips" aria-label={`${c.name} stack`}>
+          {c.stack.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+        {c.link && (
+          <a className="btn primary" href={c.link.href} {...ext}>
+            <IconPlay /> {c.link.label} <span className="sr-only">(video, opens in a new tab)</span>
+            <IconArrow />
+          </a>
+        )}
+        {c.note && <p className="note">{c.note}</p>}
+      </div>
+    </article>
+  );
+}
+
+function FlowStep({ s, last }: { s: string; last: boolean }) {
+  return (
+    <>
+      <li className={last ? "end" : undefined}>{s}</li>
+      {!last && (
+        <li className="arrow" aria-hidden="true">
+          →
+        </li>
+      )}
+    </>
+  );
+}
+
+function Work() {
+  return (
+    <section id="work" className="section pad" aria-labelledby="work-h">
+      <Kick n="02">Selected work</Kick>
+      <div className="work-head">
+        <Disp id="work-h" lines={[<>Selected</>, <><em>work</em></>]} />
+        <p className="lede rv">
+          Three case studies: the problem, what I did, the trade-offs, the result, and what I learned.
+        </p>
+      </div>
+      <div className="progress" aria-hidden="true">
+        <span>
+          <b id="case-n">01</b> / {String(caseStudies.length).padStart(2, "0")} <span className="sep">::</span>{" "}
+          <span id="case-name">{caseStudies[0].name}</span>
+        </span>
+        <span className="bar-track" id="case-prog">
+          <span className="bar-fill" />
+        </span>
+      </div>
+      {caseStudies.map((c, i) => (
+        <Case key={c.id} c={c} i={i} total={caseStudies.length} />
+      ))}
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ 03 experience */
+function Experience() {
+  const [eightx8, statcan, daviv] = profile.experience;
+  const uno = profile.projects.find((p) => p.name.startsWith("Uno"));
+  const ed = profile.education;
+  return (
+    <section id="experience" className="section pad" aria-labelledby="xp-h">
+      <Kick n="03">Experience</Kick>
+      <Disp id="xp-h" lines={[<>Where I&apos;ve</>, <><em>worked</em></>]} />
+      <ol className="xp">
+        <li className="rv">
+          <span className="when">
+            {eightx8.start} – {eightx8.end}
+          </span>
+          <div>
+            <h3>{eightx8.role}</h3>
+            <p className="co">
+              {eightx8.company} :: {eightx8.location}
+            </p>
+            <a className="jump" href="#case-8x8">
+              AI agents, the work before the build. Read the case study ↑
+            </a>
+          </div>
+        </li>
+        <li className="rv">
+          <span className="when">
+            {statcan.start} – {statcan.end}
+          </span>
+          <div>
+            <h3>{statcan.role}</h3>
+            <p className="co">
+              {statcan.company} :: {statcan.location}
+            </p>
+            <ul>
+              {statcan.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+        <li className="rv">
+          <span className="when">
+            {daviv.start} – {daviv.end}
+          </span>
+          <div>
+            <h3>{daviv.role}</h3>
+            <p className="co">
+              {daviv.company} :: {daviv.location}
+            </p>
+            <a className="jump" href="#case-daviv">
+              $14K+ in client work. Read the case study ↑
+            </a>
+          </div>
+        </li>
+      </ol>
+
+      <div className="cards3">
+        <div className="card rv">
+          <h3>Education</h3>
+          <p className="big">{ed.degree}</p>
+          <p>
+            {ed.school} :: {ed.location} :: {ed.period}
+          </p>
+          <p>{ed.details.join(" · ")}</p>
+          <p>Extracurricular: {ed.extracurricular.join(" · ")}</p>
+          <p>Languages: {profile.languages.join(", ")}</p>
+        </div>
+        {uno && (
+          <div className="card rv" style={{ ["--d" as string]: "0.08s" }}>
+            <h3>Other projects</h3>
+            <p className="big">{uno.name}</p>
+            <p>
+              {uno.period} :: {uno.stack.join(" · ")}
+            </p>
+            <p>{uno.summary}</p>
+            {uno.highlights.map((h) => (
+              <p key={h}>{h}</p>
+            ))}
+          </div>
+        )}
+        <div className="card rv" style={{ ["--d" as string]: "0.16s" }}>
+          <h3>Certificates</h3>
+          <ul>
+            {profile.certifications.map((c) => (
+              <li key={c.name}>
+                <a className="lnk" href={asset(c.file)} {...ext}>
+                  {c.name} ({c.issuer}, {c.year}) <span className="sr-only">PDF, opens in a new tab</span>
                 </a>
               </li>
             ))}
           </ul>
-          <a href="#contact" className="rounded-full px-3 py-1.5 text-sm text-zinc-600 md:hidden dark:text-zinc-400">
-            Contact
-          </a>
-          <ThemeToggle />
-        </nav>
-      </div>
-    </header>
-  );
-}
-
-function Hero() {
-  return (
-    <section id="top" className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_70%_0%,rgba(59,108,246,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_60%_50%_at_70%_0%,rgba(138,168,255,0.10),transparent_70%)]"
-      />
-      <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pt-20 md:grid-cols-[1.4fr_1fr] md:pb-28">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-zinc-200 px-3 py-1 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            {profile.location}
-          </p>
-          <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">{profile.name}</h1>
-          <p className="mt-4 text-lg font-medium text-zinc-700 sm:text-xl dark:text-zinc-300">{profile.role}</p>
-          <p className="mt-5 max-w-xl leading-relaxed text-zinc-600 dark:text-zinc-400">{profile.tagline}</p>
-          <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
-            <a href={asset(profile.resume)} className={btnPrimary} target="_blank" rel="noopener">
-              Résumé
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
-              </svg>
-            </a>
-            <a href={profile.social.github} className={btnSecondary} target="_blank" rel="noopener noreferrer">
-              GitHub <ArrowUpRight />
-            </a>
-            <a href={profile.social.linkedin} className={btnSecondary} target="_blank" rel="noopener noreferrer">
-              LinkedIn <ArrowUpRight />
-            </a>
-          </div>
-        </div>
-        <div className="mx-auto w-full max-w-[280px] md:max-w-[340px]">
-          <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100 shadow-xl shadow-zinc-900/5 dark:border-zinc-800 dark:bg-zinc-900">
-            <img
-              src={asset(profile.portrait)}
-              alt={`Portrait of ${profile.name}`}
-              width={517}
-              height={760}
-              className="aspect-[4/5] w-full object-cover object-top"
-            />
-          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function ExperienceSection() {
+/* ------------------------------------------------------------------ 04 skills */
+function Skills() {
   return (
-    <Section id="experience" kicker="01 / Experience" title="Where I've worked">
-      <ol className="space-y-12">
-        {profile.experience.map((job) => (
-          <li key={job.company} className="grid gap-3 md:grid-cols-[180px_1fr] md:gap-10">
-            <div className="font-mono text-xs uppercase tracking-wider text-zinc-500 md:pt-1.5">
-              {job.start} – {job.end}
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold tracking-tight">
-                {job.role}
-                <span className="text-zinc-500 dark:text-zinc-400"> · {job.company}</span>
-              </h3>
-              <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">{job.location}</p>
-              <ul className="mt-4 space-y-2.5">
-                {job.highlights.map((h) => (
-                  <li key={h} className="relative pl-5 leading-relaxed text-zinc-700 dark:text-zinc-300">
-                    <span className="absolute left-0 top-[0.7em] h-1 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {job.stack.map((s) => (
-                  <Tag key={s}>{s}</Tag>
-                ))}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Section>
-  );
-}
-
-function ProjectsSection() {
-  return (
-    <Section id="projects" kicker="02 / Projects" title="Things I'm building">
-      <div className="grid gap-5 md:grid-cols-2">
-        {profile.projects.map((p) => (
-          <article
-            key={p.name}
-            className="flex flex-col rounded-2xl border border-zinc-200 p-6 transition hover:border-zinc-300 sm:p-7 dark:border-zinc-800 dark:hover:border-zinc-700"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-xl font-semibold tracking-tight">{p.name}</h3>
-              <span className="font-mono text-xs text-zinc-500">{p.period}</span>
-            </div>
-            <p className="mt-3 text-zinc-600 dark:text-zinc-400">{p.summary}</p>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-              {p.highlights.map((h) => (
-                <li key={h} className="relative pl-4">
-                  <span className="absolute left-0 top-[0.65em] h-1 w-1 rounded-full bg-accent dark:bg-accent-soft" />
-                  {h}
-                </li>
+    <section id="skills" className="section pad" aria-labelledby="skills-h">
+      <Kick n="04">Skills</Kick>
+      <Disp id="skills-h" lines={[<>What I <em>use</em></>]} />
+      <div className="skills">
+        {profile.skills.map((g) => (
+          <div key={g.label} className="rv">
+            <h3>{g.label}</h3>
+            <ul className="chips hov">
+              {g.items.map((s) => (
+                <li key={s}>{s}</li>
               ))}
             </ul>
-            <div className="mt-5 flex flex-wrap gap-1.5">
-              {p.stack.map((s) => (
-                <Tag key={s}>{s}</Tag>
-              ))}
-            </div>
-            {p.links.length > 0 && (
-              <div className="mt-auto flex flex-wrap gap-4 pt-6">
-                {p.links.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={textLink}>
-                    {l.label} <ArrowUpRight />
-                  </a>
-                ))}
-              </div>
-            )}
-          </article>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-function ClientWorkSection() {
-  return (
-    <Section id="client-work" kicker="03 / Client work" title="Websites through Dav&Iv Design">
-      <p className="-mt-6 mb-10 max-w-2xl text-zinc-600 dark:text-zinc-400">
-        Alongside school and co-ops, I&apos;ve designed and shipped sites for clients and side projects since 2022.
-      </p>
-      <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {profile.clientWork.map((w) => (
-          <a key={w.title} href={w.href} target="_blank" rel="noopener noreferrer" className="group block">
-            <div className="overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
-              <img
-                src={asset(w.image)}
-                alt={`Screenshot of the ${w.title} website`}
-                loading="lazy"
-                className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-              />
-            </div>
-            <div className="mt-4 flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <h3 className="font-semibold tracking-tight group-hover:text-accent dark:group-hover:text-accent-soft">{w.title}</h3>
-                <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                  {w.client} · {w.completed}
-                </p>
-              </div>
-              <span className="mt-1 shrink-0 text-zinc-400 transition group-hover:text-accent dark:group-hover:text-accent-soft">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{w.description}</p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {w.tools.map((t) => (
-                <Tag key={t}>{t}</Tag>
-              ))}
-            </div>
-          </a>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-function SkillsSection() {
-  return (
-    <Section id="skills" kicker="04 / Skills" title="Tools I work with">
-      <dl className="divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-        {[...profile.skills, { label: "Spoken languages", items: profile.languages }].map((g) => (
-          <div key={g.label} className="grid gap-3 py-5 md:grid-cols-[220px_1fr] md:gap-10">
-            <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">{g.label}</dt>
-            <dd className="flex flex-wrap gap-2">
-              {g.items.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full border border-zinc-200 px-3 py-1 text-sm text-zinc-800 dark:border-zinc-800 dark:text-zinc-200"
-                >
-                  {s}
-                </span>
-              ))}
-            </dd>
           </div>
         ))}
-      </dl>
-    </Section>
+      </div>
+    </section>
   );
 }
 
-function EducationSection() {
-  const e = profile.education;
+/* ------------------------------------------------------------------ 05 beyond code */
+function Beyond() {
   return (
-    <Section id="education" kicker="05 / Education" title="Education & certifications">
-      <div className="rounded-2xl border border-zinc-200 p-6 sm:p-8 dark:border-zinc-800">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-xl font-semibold tracking-tight">{e.school}</h3>
-          <span className="font-mono text-xs text-zinc-500">{e.period}</span>
+    <section id="beyond" className="section pad" aria-labelledby="beyond-h">
+      <Kick n="05">Beyond code</Kick>
+      <Disp id="beyond-h" lines={[<>Beyond</>, <><em>code</em></>]} />
+      <div className="beyond">
+        <div>
+          <p className="big rv">
+            As a kid I lacked confidence. Now I share my journey on Instagram to show that <em>anyone</em> can get
+            here.
+          </p>
+          <p className="rv" style={{ marginTop: 24 }}>
+            I make short videos about engineering and business. If one post helps someone believe they can do it
+            too, it&apos;s worth it.
+          </p>
+          <p className="rv">I also organized Campus of Builders, a community of 30+ engineering students.</p>
         </div>
-        <p className="mt-1 text-zinc-700 dark:text-zinc-300">
-          {e.degree} · {e.location}
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {e.details.map((d) => (
-            <Tag key={d}>{d}</Tag>
-          ))}
+        <div className="ig rv">
+          <span className="h">Instagram :: @itsdavidmea</span>
+          <span className="n">
+            ~300K
+            <small>total views so far</small>
+          </span>
+          <a className="btn" href={profile.social.instagram} {...ext}>
+            <IconInstagram /> Follow @itsdavidmea <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
-        <p className="mt-5 text-sm text-zinc-600 dark:text-zinc-400">
-          <span className="font-medium text-zinc-800 dark:text-zinc-200">Extracurricular: </span>
-          {e.extracurricular[0]} ·{" "}
-          <a href={profile.social.instagram} target="_blank" rel="noopener noreferrer" className={textLink}>
-            {e.extracurricular[1]}
-          </a>
-        </p>
       </div>
-
-      <h3 className="mb-5 mt-12 text-sm font-medium text-zinc-500 dark:text-zinc-400">Certifications</h3>
-      <div className="grid gap-6 sm:grid-cols-3">
-        {profile.certifications.map((c) => (
-          <a key={c.name} href={asset(c.file)} target="_blank" rel="noopener" className="group block">
-            <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
-              <img
-                src={asset(c.image)}
-                alt={`${c.name} certificate`}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-              />
-            </div>
-            <p className="mt-3 text-sm font-medium group-hover:text-accent dark:group-hover:text-accent-soft">{c.name}</p>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-              {c.issuer}
-              {c.year ? ` · ${c.year}` : ""}
-            </p>
-          </a>
-        ))}
-      </div>
-    </Section>
+      <p className="pull rv">
+        Making the world a better place, <span>inspiring the new generation.</span>
+      </p>
+    </section>
   );
 }
 
-function ContactSection() {
+/* ------------------------------------------------------------------ 06 contact */
+function Contact() {
   return (
-    <Section id="contact" kicker="06 / Contact" title="Let's talk">
-      <div className="flex flex-col items-start gap-6 rounded-2xl bg-zinc-900 p-8 text-white sm:p-12 dark:bg-zinc-900 dark:ring-1 dark:ring-zinc-800">
-        <p className="max-w-xl text-lg leading-relaxed text-zinc-300">
-          Open to software engineering co-op and internship opportunities. The best way to reach me is by email.
-        </p>
-        <a
-          href={`mailto:${profile.email}`}
-          className="break-all text-2xl font-semibold tracking-tight underline decoration-zinc-600 underline-offset-8 transition hover:decoration-white sm:text-3xl"
-        >
-          {profile.email}
+    <section id="contact" className="section pad contact" aria-labelledby="contact-h">
+      <Kick n="06">Contact</Kick>
+      <Disp id="contact-h" lines={[<>Let&apos;s</>, <><em>talk.</em></>]} />
+      <div className="contact-row">
+        <div>
+          <p className="lede rv">
+            Open to Summer 2027 internships and co-ops in software and AI engineering. Based in Ottawa, open to
+            relocating.
+          </p>
+          <a className="mail rv" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+        </div>
+        <div className="cta-row rv">
+          <ResumeButton />
+          <SocialButtons />
+          <a className="btn" href={profile.social.instagram} {...ext}>
+            <IconInstagram /> Instagram <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+      <footer className="foot">
+        <span>© 2026 {profile.name} :: Built with Next.js</span>
+        <span>Press ⌘K or / for the command menu</span>
+        <a href="#top">
+          <span className="roll" data-t="Back to top ↑">
+            <span>Back to top ↑</span>
+          </span>
         </a>
-        <div className="flex flex-wrap gap-5 pt-2 text-sm text-zinc-400">
-          <a href={profile.social.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-white">
-            GitHub <ArrowUpRight />
-          </a>
-          <a href={profile.social.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-white">
-            LinkedIn <ArrowUpRight />
-          </a>
-          <a href={asset(profile.resume)} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-white">
-            Résumé (PDF) <ArrowUpRight />
-          </a>
-        </div>
-      </div>
-    </Section>
+      </footer>
+    </section>
   );
 }
 
 export default function Home() {
   return (
     <>
-      <Header />
-      <main>
+      <Chrome />
+      <main id="content">
         <Hero />
-        <ExperienceSection />
-        <ProjectsSection />
-        <ClientWorkSection />
-        <SkillsSection />
-        <EducationSection />
-        <ContactSection />
+        <About />
+        <Work />
+        <Experience />
+        <Skills />
+        <Beyond />
+        <Contact />
       </main>
-      <footer className="border-t border-zinc-200 py-8 dark:border-zinc-800">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 text-sm text-zinc-500 sm:px-8">
-          <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>Built with Next.js & Tailwind CSS</span>
-        </div>
-      </footer>
+      <Motion />
     </>
   );
 }
